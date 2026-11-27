@@ -26,6 +26,9 @@ services:
       # GUI support through WSLg
       - /tmp/.X11-unix:/tmp/.X11-unix:rw
       - /mnt/wslg:/mnt/wslg
+    
+    ports:
+      - "127.0.0.1:9090:9090"
 
     environment:
       # Common configuration for simulation and real robot
@@ -33,10 +36,12 @@ services:
       TURTLEBOT3_MODEL: "burger"
 
       # Simulation is the default mode.
-      # scripts/start.sh overrides these two variables
+      # scripts/start.sh sets these variables
       # when connecting to the physical TurtleBot.
       RMW_IMPLEMENTATION: "${TB_RMW_IMPLEMENTATION:-rmw_fastrtps_cpp}"
       ZENOH_SESSION_CONFIG_URI: "${TB_ZENOH_SESSION_CONFIG_URI:-}"
+      ZENOH_ROUTER_CONFIG_URI: ""
+      ZENOH_CONFIG_OVERRIDE: "${TB_ZENOH_CONFIG_OVERRIDE:-}"
 
       # WSLg / GUI
       DISPLAY: "${DISPLAY}"

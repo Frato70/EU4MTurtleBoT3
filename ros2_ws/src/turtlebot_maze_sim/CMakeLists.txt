@@ -41,6 +41,8 @@ install(PROGRAMS
   scripts/random_gates.py
   scripts/camera_controller.py
   scripts/odom_covariance.py
+  scripts/scenario_manager.py
+  scripts/mission_manager.py
   DESTINATION lib/${PROJECT_NAME}
 )
 

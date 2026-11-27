@@ -89,6 +89,13 @@ RUN apt-get update && apt-get install -y \
     && rm -rf /var/lib/apt/lists/*
 
 # ============================================================
+# BRIDGE SERVER
+# ============================================================
+RUN apt-get update && apt-get install -y \
+    ros-${ROS_DISTRO}-rosbridge-server \
+    && rm -rf /var/lib/apt/lists/*
+
+# ============================================================
 # SHELL CONFIGURATION
 # ============================================================
 RUN echo 'source /opt/ros/${ROS_DISTRO}/setup.bash' >> /root/.bashrc && \

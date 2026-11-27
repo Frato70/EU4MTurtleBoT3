@@ -1,4 +1,4 @@
-# ROS 2 / colcon
+# ROS 2 generated files
 ros2_ws/build/
 ros2_ws/install/
 ros2_ws/log/
@@ -8,13 +8,16 @@ ros2_ws/logs/
 __pycache__/
 *.pyc
 
-# Editors
-.vscode/
+# ROS bag recordings
+*.db3
+*.mcap
 
-# Secrets / local config
+# Local environment
 .env
-*.pem
-*.key
 
-# Backups
-*.backup
+# Temporary files
+*.tmp
+*.log
+
+# Backup archives
+*.zip
