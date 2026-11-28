@@ -1,0 +1,31 @@
+diff --git a/explore/src/explore.cpp b/explore/src/explore.cpp
+index d72fb18..37e14d7 100644
+--- a/explore/src/explore.cpp
++++ b/explore/src/explore.cpp
+@@ -251,11 +251,23 @@ void Explore::makePlan()
+     visualizeFrontiers(frontiers);
+   }
+ 
+-  // find non blacklisted frontier
++  // find non blacklisted frontier (blacklist centroids already inside goal tolerance)
++  constexpr double kMinGoalDistSq = 0.18 * 0.18;
+   auto frontier =
+       std::find_if_not(frontiers.begin(), frontiers.end(),
+-                       [this](const frontier_exploration::Frontier& f) {
+-                         return goalOnBlacklist(f.centroid);
++                       [this, &pose](const frontier_exploration::Frontier& f) {
++                         if (goalOnBlacklist(f.centroid)) {
++                           return true;
++                         }
++                         const double dx = f.centroid.x - pose.position.x;
++                         const double dy = f.centroid.y - pose.position.y;
++                         if ((dx * dx + dy * dy) < kMinGoalDistSq) {
++                           frontier_blacklist_.push_back(f.centroid);
++                           RCLCPP_INFO(logger_, "Blacklisting too-close frontier (%.2f, %.2f)",
++                                       f.centroid.x, f.centroid.y);
++                           return true;
++                         }
++                         return false;
+                        });
+   if (frontier == frontiers.end()) {
+     RCLCPP_WARN(logger_, "All frontiers traversed/tried out, stopping.");

@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<root BTCPP_format="4">
+  <TreeNodesModel>
+    <Action ID="WaitForDynamicDoor">
+      <input_port name="scan_topic" default="/scan" type="std::string">LaserScan topic name</input_port>
+      <input_port name="channel_half_width_m" default="0.090" type="double">Half-width (m) of inner Cartesian corridor tube (0.090 m = 180 mm &lt; 283.5 mm)</input_port>
+      <input_port name="scan_x_offset_m" default="-0.032" type="double">LiDAR X offset (m) relative to base_footprint</input_port>
+      <input_port name="door_open_dist_m" default="0.42" type="double">Forward clear distance (m) inside tube required to declare door OPEN</input_port>
+      <input_port name="max_wait_sec" default="14.0" type="double">Clocked anti-deadlock timeout (s) covering 10 s closed door cycle</input_port>
+      <input_port name="open_confirm_scans" default="2" type="int">Consecutive open scans required before proceeding</input_port>
+      <input_port name="motion_detect_thresh_m" default="0.020" type="double">Range delta (m) confirming active servo door movement</input_port>
+      <input_port name="clear_reset_distance_m" default="0.75" type="double">Radius (m) cleared around robot on door open</input_port>
+      <input_port name="event_topic" default="/spacetry/bt_events" type="std::string">SpaceTry JSON telemetry topic</input_port>
+      <output_port name="door_motion_seen" type="bool">True if dynamic servo motion was detected</output_port>
+    </Action>
+
+    <Condition ID="IsCorridorBlockedAhead">
+      <input_port name="scan_topic" default="/scan" type="std::string">LaserScan topic name</input_port>
+      <input_port name="channel_half_width_m" default="0.090" type="double">Half-width (m) of inner Cartesian corridor tube</input_port>
+      <input_port name="scan_x_offset_m" default="-0.032" type="double">LiDAR X offset (m) relative to base_footprint</input_port>
+      <input_port name="block_dist_m" default="0.35" type="double">Forward distance threshold (m) considered blocked</input_port>
+    </Condition>
+  </TreeNodesModel>
+</root>

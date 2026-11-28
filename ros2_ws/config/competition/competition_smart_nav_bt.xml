@@ -1,0 +1,40 @@
+<root BTCPP_format="4" main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <RecoveryNode number_of_retries="12" name="NavigateRecovery">
+
+      
+      <PipelineSequence name="NavigateWithReplanning">
+        <RateController hz="1.0">
+          <ComputePathToPose goal="{goal}" path="{path}" planner_id="GridBased" error_code_id="{compute_path_error_code}" server_timeout="2000" />
+        </RateController>
+        <FollowPath path="{path}" controller_id="FollowPath" error_code_id="{follow_path_error_code}" server_timeout="2000" />
+      </PipelineSequence>
+
+      
+      <ReactiveFallback name="SmartRecoveryFallback">
+        <GoalUpdated />
+        <RoundRobin name="CompetitionRecoveryActions">
+          
+          <Sequence name="DynamicDoorWaitAndPass">
+            <IsCorridorBlockedAhead name="CheckDoorwayBlocked" scan_topic="/scan" channel_half_width_m="0.115" scan_x_offset_m="-0.032" block_dist_m="0.40" />
+            <WaitForDynamicDoor name="WaitForServoDoor" scan_topic="/scan" channel_half_width_m="0.115" scan_x_offset_m="-0.032" door_open_dist_m="0.50" max_wait_sec="12.0" open_confirm_scans="2" motion_detect_thresh_m="0.035" settle_time_sec="0.50" clear_reset_distance_m="0.85" event_topic="/spacetry/bt_events" door_motion_seen="{door_motion_seen}" />
+          </Sequence>
+
+          
+          <Sequence name="ClearAndBackUpEscape">
+            <ClearCostmapAroundRobot name="ClearLocalAround-Recovery" service_name="local_costmap/clear_around_local_costmap" reset_distance="0.85" server_timeout="2000" />
+            <ClearCostmapAroundRobot name="ClearGlobalAround-Recovery" service_name="global_costmap/clear_around_global_costmap" reset_distance="0.85" server_timeout="2000" />
+            <BackUp backup_dist="0.12" backup_speed="0.06" time_allowance="10" error_code_id="{backup_error_code}" server_timeout="2000" />
+          </Sequence>
+
+          
+          <Wait wait_duration="1.5" server_timeout="2000" />
+
+          
+          <Spin spin_dist="1.57" time_allowance="10" error_code_id="{spin_error_code}" server_timeout="2000" />
+        </RoundRobin>
+      </ReactiveFallback>
+
+    </RecoveryNode>
+  </BehaviorTree>
+</root>
