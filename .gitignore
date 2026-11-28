@@ -20,7 +20,7 @@ __pycache__/
 *.log
 
 # Backup archives
-*.zip*.btlog
+*.zip
 external_gui/
 Autonomous_Robot_Maze_Challenge.pdf
 Behaviour Tree_Artifacts.docx
