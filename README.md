@@ -1597,3 +1597,7 @@ The final objective remains to integrate both stages and deploy the resulting au
 # License
 
 This project is released under the BSD License.
+---
+
+## Behavior Tree Autonomy & Runbook
+See [`docs/BEHAVIOR_TREE_README.md`](docs/BEHAVIOR_TREE_README.md) for the 17-node BT, Zenoh/SLAM tuning, and one-command launcher.

@@ -21,3 +21,9 @@ __pycache__/
 
 # Backup archives
 *.zip
+external_gui/
+Autonomous_Robot_Maze_Challenge.pdf
+Behaviour Tree_Artifacts.docx
+ros2_ws/logs/*.csv
+ros2_ws/config/competition/backup_*
+*.btlog
