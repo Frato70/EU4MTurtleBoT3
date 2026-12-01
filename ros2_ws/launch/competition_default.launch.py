@@ -1,4 +1,5 @@
 import os
+from launch_ros.actions import SetParameter
 from pathlib import Path
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
@@ -84,6 +85,7 @@ def generate_launch_description():
     )
 
     return LaunchDescription([
+        SetParameter(name="bond_timeout", value=0.0),
         DeclareLaunchArgument("mode", default_value="amcl", description="amcl (Phase B) or slam (Phase A)"),
         DeclareLaunchArgument("map", default_value=os.path.join(MAPS_DIR, "maze_map_final2.yaml")),
         DeclareLaunchArgument("slam_params", default_value=os.path.join(COMP_DIR, "slam_real_clean.yaml")),

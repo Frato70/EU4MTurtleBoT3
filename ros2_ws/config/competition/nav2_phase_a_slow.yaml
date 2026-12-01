@@ -255,7 +255,7 @@ global_costmap:
       robot_radius: 0.105
 map_server:
   ros__parameters:
-    yaml_filename: ''
+    yaml_filename: /home/agahanyu/Desktop/VP774A Design and Development Project II/TurtleBot_Rover/ros2_ws/maps/real/maze_map_final2.yaml
     use_sim_time: false
 map_saver:
   ros__parameters:
@@ -326,7 +326,7 @@ collision_monitor:
     cmd_vel_out_topic: cmd_vel
     state_topic: collision_monitor_state
     transform_tolerance: 0.8
-    source_timeout: 0.5
+    source_timeout: 1.0
     base_shift_correction: true
     stop_pub_timeout: 2.0
     enable_stamped_cmd_vel: true
@@ -346,7 +346,7 @@ collision_monitor:
     observation_sources:
     - scan
     scan:
-      source_timeout: 0.5
+      source_timeout: 1.0
       type: scan
       topic: /scan
       enabled: true

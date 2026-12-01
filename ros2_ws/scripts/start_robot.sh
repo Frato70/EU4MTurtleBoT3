@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-set -euo pipefail
+set -eo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 export ROVER="$(cd "${SCRIPT_DIR}/../.." && pwd)"
@@ -61,7 +61,7 @@ for _ in $(seq 1 30); do
   sleep 2
 done
 
-rviz2 -d /opt/ros/jazzy/share/nav2_bringup/rviz/nav2_default_view.rviz &
+rviz2 -d "${ROVER}/ros2_ws/config/competition/tb3_competition.rviz" &
 RVIZ_PID=$!
 
 echo "=== Ready! Launch Groot 2 on localhost:1667 for live BT monitoring ==="

@@ -43,10 +43,10 @@ amcl:
     first_map_only: false
     use_sim_time: false
     initial_pose:
-      x: 0.0
-      y: 0.0
+      x: 0.806
+      y: 3.821
       z: 0.0
-      yaw: 0.0
+      yaw: 0.06
 bt_navigator:
   ros__parameters:
     global_frame: map
@@ -326,7 +326,7 @@ collision_monitor:
     cmd_vel_out_topic: cmd_vel
     state_topic: collision_monitor_state
     transform_tolerance: 0.8
-    source_timeout: 0.5
+    source_timeout: 1.0
     base_shift_correction: true
     stop_pub_timeout: 2.0
     enable_stamped_cmd_vel: true
@@ -346,7 +346,7 @@ collision_monitor:
     observation_sources:
     - scan
     scan:
-      source_timeout: 0.5
+      source_timeout: 1.0
       type: scan
       topic: /scan
       enabled: true

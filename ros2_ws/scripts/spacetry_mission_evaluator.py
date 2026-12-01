@@ -178,7 +178,10 @@ def main():
         node.csv_file.close()
         node.destroy_node()
         if rclpy.ok():
-            rclpy.shutdown()
+            try:
+                rclpy.try_shutdown()
+            except Exception:
+                pass
 
 
 if __name__ == "__main__":
