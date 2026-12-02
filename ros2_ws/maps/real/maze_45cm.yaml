@@ -1,0 +1,7 @@
+image: maze_45cm.pgm
+mode: trinary
+resolution: 0.030
+origin: [-1.795, -2.179, 0]
+negate: 0
+occupied_thresh: 0.65
+free_thresh: 0.196
