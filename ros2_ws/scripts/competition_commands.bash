@@ -14,7 +14,7 @@ tb3-preflight() {
   pkill -INT -f "$pat" 2>/dev/null || true; sleep 2; pkill -9 -f "$pat" 2>/dev/null || true
   ros2 daemon stop 2>/dev/null || true; pkill -9 -f "[_]ros2_daemon" 2>/dev/null || true
   rm -f /tmp/tb3_launch.log /tmp/rviz2.log /dev/shm/zenoh* 2>/dev/null || true
-  ssh -t "ubuntu@${TB3_PI_IP}" "sudo date -u -s '$(date -u '+%Y-%m-%d %H:%M:%S')' >/dev/null && date -u '+Pi UTC    : %Y-%m-%d %H:%M:%S UTC'"
+  ssh -t "ubuntu@${TB3_PI_IP}" 'sudo timedatectl set-ntp true && sudo systemctl restart systemd-timesyncd && sleep 2 && timedatectl | grep -E "Universal time|synchronized"'
   date -u '+Laptop UTC: %Y-%m-%d %H:%M:%S UTC'
   nc -vz -w 3 "$TB3_PI_IP" 7447
 }
@@ -37,7 +37,7 @@ tb3-run1() { "$ROVER/ros2_ws/scripts/start_robot.sh" slam; }
 
 tb3-explore() {
   _tb3_env
-  ros2 run explore_lite explore --ros-args --params-file "$ROVER/ros2_ws/config/competition/explore_real.yaml"
+  ros2 run explore_lite explore --ros-args -r __node:=explore --params-file "$ROVER/ros2_ws/config/competition/explore_real.yaml"
 }
 
 tb3-save-map() {
@@ -102,4 +102,11 @@ tb3-run3-prep() {
 
 tb3-pi-reset() {
   ssh -t "ubuntu@${TB3_PI_IP}" 'sudo systemctl restart zenoh-router.service && sleep 2 && sudo systemctl restart turtlebot3-ros2.service cmd-vel-watchdog.service && sleep 4 && free -m'
+}
+
+tb3-rviz() {
+  _tb3_env
+  pkill -9 -f "[r]viz2" 2>/dev/null || true
+  setsid rviz2 -d "$ROVER/ros2_ws/config/competition/tb3_competition.rviz" >/tmp/rviz2.log 2>&1 </dev/null &
+  echo "Reopened tb3_competition.rviz (Nav2/AMCL unaffected)"
 }
